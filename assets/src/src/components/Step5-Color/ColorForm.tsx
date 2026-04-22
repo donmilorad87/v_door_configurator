@@ -127,6 +127,7 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
             onClick={() => {
               onFormChange('doorColorOutsideType', "Unfinished")
               onFormChange('doorColorOutside', '')
+              onFormChange('doorColorOutsideImage', '')
             }}>
             Unfinished
           </div>
@@ -136,6 +137,7 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
             onClick={() => {
               onFormChange('doorColorOutsideType', "Painted")
               onFormChange('doorColorOutside', '')
+              onFormChange('doorColorOutsideImage', '')
             }}>
             Painted
           </div>
@@ -145,6 +147,7 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
             onClick={() => {
               onFormChange('doorColorOutsideType', "Stained")
               onFormChange('doorColorOutside', '')
+              onFormChange('doorColorOutsideImage', '')
             }}>
             Stained
           </div>
@@ -175,7 +178,10 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
                 <div
                   key={index}
                   className={`image-option ${enlargeImages.section1 ? 'larger-2' : 'default'} ${item.value === formData.doorColorOutside ? 'selected' : ''}`}
-                  onClick={() => onFormChange('doorColorOutside', item.value)}
+                  onClick={() => {
+                    onFormChange('doorColorOutside', item.value)
+                    onFormChange('doorColorOutsideImage', item.image)
+                  }}
                 >
                   <img src={item.image} alt={translateValue(item.value)} id={`tooltip-door-color-outside-${index}`} />
                   <Tooltip anchorSelect={`#tooltip-door-color-outside-${index}`}>
@@ -209,7 +215,10 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
                 <div
                   key={index}
                   className={`image-option ${enlargeImages.section1 ? 'larger-2' : 'default'} ${item.value === formData.doorColorOutside ? 'selected' : ''}`}
-                  onClick={() => onFormChange('doorColorOutside', item.value)}
+                  onClick={() => {
+                    onFormChange('doorColorOutside', item.value)
+                    onFormChange('doorColorOutsideImage', item.image)
+                  }}
                 >
                   <img src={item.image} alt={translateValue(item.value)} id={`tooltip-door-color-outside-${index}`} />
                   <Tooltip anchorSelect={`#tooltip-door-color-outside-${index}`}>
@@ -238,6 +247,7 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
             onClick={() => {
               onFormChange('doorColorInsideType', "Unfinished")
               onFormChange('doorColorInside', '')
+              onFormChange('doorColorInsideImage', '')
             }}>
             Unfinished
           </div>
@@ -247,6 +257,7 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
             onClick={() => {
               onFormChange('doorColorInsideType', "Painted")
               onFormChange('doorColorInside', '')
+              onFormChange('doorColorInsideImage', '')
             }}>
             Painted
           </div>
@@ -256,6 +267,7 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
             onClick={() => {
               onFormChange('doorColorInsideType', "Stained")
               onFormChange('doorColorInside', '')
+              onFormChange('doorColorInsideImage', '')
             }}>
             Stained
           </div>
@@ -295,7 +307,10 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
                 <div
                   key={index}
                   className={`image-option ${enlargeImages.section2 ? 'larger-2' : 'default'} ${item.value === formData.doorColorInside ? 'selected' : ''}`}
-                  onClick={() => onFormChange('doorColorInside', item.value)}
+                  onClick={() => {
+                    onFormChange('doorColorInside', item.value)
+                    onFormChange('doorColorInsideImage', item.image)
+                  }}
 
                 >
                   <img src={item.image} alt={translateValue(item.value)} id={`tooltip-door-color-inside-${index}`} />
@@ -330,7 +345,10 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
                 <div
                   key={index}
                   className={`image-option ${enlargeImages.section2 ? 'larger-2' : 'default'} ${item.value === formData.doorColorInside ? 'selected' : ''}`}
-                  onClick={() => onFormChange('doorColorInside', item.value)}
+                  onClick={() => {
+                    onFormChange('doorColorInside', item.value)
+                    onFormChange('doorColorInsideImage', item.image)
+                  }}
                 >
                   <img src={item.image} alt={translateValue(item.value)} id={`tooltip-door-color-inside-${index}`} />
                   <Tooltip anchorSelect={`#tooltip-door-color-inside-${index}`}>
@@ -359,6 +377,7 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
             onClick={() => {
               onFormChange('doorColorFrameOutsideType', "Unfinished")
               onFormChange('doorColorFrameOutside', '')
+              onFormChange('doorColorFrameOutsideImage', '')
             }}>
             Unfinished
           </div>
@@ -368,6 +387,7 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
             onClick={() => {
               onFormChange('doorColorFrameOutsideType', "Painted")
               onFormChange('doorColorFrameOutside', '')
+              onFormChange('doorColorFrameOutsideImage', '')
             }}>
             Painted
           </div>
@@ -377,6 +397,7 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
             onClick={() => {
               onFormChange('doorColorFrameOutsideType', "Stained")
               onFormChange('doorColorFrameOutside', '')
+              onFormChange('doorColorFrameOutsideImage', '')
             }}>
             Stained
           </div>
@@ -405,7 +426,10 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
                 <div
                   key={index}
                   className={`image-option ${enlargeImages.section3 ? 'larger-2' : 'default'} ${item.value === formData.doorColorFrameOutside ? 'selected' : ''}`}
-                  onClick={() => onFormChange('doorColorFrameOutside', item.value)}
+                  onClick={() => {
+                    onFormChange('doorColorFrameOutside', item.value)
+                    onFormChange('doorColorFrameOutsideImage', item.image)
+                  }}
 
                 >
                   <img src={item.image} alt={translateValue(item.value)} id={`tooltip-door-color-frame-outside-${index}`} />
@@ -440,7 +464,10 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
                 <div
                   key={index}
                   className={`image-option ${enlargeImages.section3 ? 'larger-2' : 'default'} ${item.value === formData.doorColorFrameOutside ? 'selected' : ''}`}
-                  onClick={() => onFormChange('doorColorFrameOutside', item.value)}
+                  onClick={() => {
+                    onFormChange('doorColorFrameOutside', item.value)
+                    onFormChange('doorColorFrameOutsideImage', item.image)
+                  }}
                 >
                   <img src={item.image} alt={translateValue(item.value)} id={`tooltip-door-color-frame-outside-${index}`} />
                   <Tooltip anchorSelect={`#tooltip-door-color-frame-outside-${index}`}>
@@ -469,6 +496,7 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
             onClick={() => {
               onFormChange('doorColorFrameInsideType', "Unfinished");
               onFormChange('doorColorFrameInside', '');
+              onFormChange('doorColorFrameInsideImage', '');
             }}>
             Unfinished
           </div>
@@ -478,6 +506,7 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
             onClick={() => {
               onFormChange('doorColorFrameInsideType', "Painted");
               onFormChange('doorColorFrameInside', '');
+              onFormChange('doorColorFrameInsideImage', '');
             }}>
             Painted
           </div>
@@ -487,6 +516,7 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
             onClick={() => {
               onFormChange('doorColorFrameInsideType', "Stained");
               onFormChange('doorColorFrameInside', '');
+              onFormChange('doorColorFrameInsideImage', '');
             }}>
             Stained
           </div>
@@ -526,7 +556,10 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
                 <div
                   key={index}
                   className={`image-option ${enlargeImages.section4 ? 'larger-2' : 'default'} ${item.value === formData.doorColorFrameInside ? 'selected' : ''}`}
-                  onClick={() => onFormChange('doorColorFrameInside', item.value)}
+                  onClick={() => {
+                    onFormChange('doorColorFrameInside', item.value)
+                    onFormChange('doorColorFrameInsideImage', item.image)
+                  }}
 
                 >
                   <img src={item.image} alt={translateValue(item.value)} id={`tooltip-door-color-frame-inside-${index}`} />
@@ -561,7 +594,10 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
                 <div
                   key={index}
                   className={`image-option ${enlargeImages.section4 ? 'larger-2' : 'default'} ${item.value === formData.doorColorFrameInside ? 'selected' : ''}`}
-                  onClick={() => onFormChange('doorColorFrameInside', item.value)}
+                  onClick={() => {
+                    onFormChange('doorColorFrameInside', item.value)
+                    onFormChange('doorColorFrameInsideImage', item.image)
+                  }}
                 >
                   <img src={item.image} alt={translateValue(item.value)} id={`tooltip-door-color-frame-inside-${index}`} />
                   <Tooltip anchorSelect={`#tooltip-door-color-frame-inside-${index}`}>
@@ -586,7 +622,10 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
             <div
               key={index}
               className={`image-option larger-1 ${item.value === formData.sillColor ? 'selected' : ''}`}
-              onClick={() => onFormChange('sillColor', item.value)}
+              onClick={() => {
+                onFormChange('sillColor', item.value)
+                onFormChange('sillColorImage', item.image)
+              }}
             >
               <img src={item.image} alt={translateValue(item.value)} id={`tooltip-door-sill-color-${index}`} />
               <Tooltip anchorSelect={`#tooltip-door-sill-color-${index}`}>
@@ -609,7 +648,10 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
             <div
               key={index}
               className={`image-option larger-1 ${item.value === formData.hingeColor ? 'selected' : ''}`}
-              onClick={() => onFormChange('hingeColor', item.value)}
+              onClick={() => {
+                onFormChange('hingeColor', item.value)
+                onFormChange('hingeColorImage', item.image)
+              }}
             >
               <img src={item.image} alt={translateValue(item.value)} id={`tooltip-door-hinge-color-${index}`} />
               <Tooltip anchorSelect={`#tooltip-door-hinge-color-${index}`}>

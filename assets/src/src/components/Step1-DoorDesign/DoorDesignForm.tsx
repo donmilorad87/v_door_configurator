@@ -56,7 +56,10 @@ const DoorDesignForm: React.FC<DoorDesignFormProps> = ({ formData, onFormChange,
               <div
                 key={index}
                 className={`image-option ${item.value === formData.doorDesign ? 'selected' : ''}`}
-                onClick={() => onFormChange('doorDesign', item.value)}
+                onClick={() => {
+                  onFormChange('doorDesign', item.value)
+                  onFormChange('doorDesignImage', item.image)
+                }}
               >
                 <div className='image-wrapper'>
                   <img src={item.image} alt={item.value} />

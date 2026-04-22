@@ -134,14 +134,29 @@ msgstr "Confirmation de commande"
 msgid "Order details"
 msgstr "Détails de la commande"
 
+msgid "Order details:"
+msgstr "Détails de la commande :"
+
 msgid "Order summary"
 msgstr "Récapitulatif"
 
 msgid "Thank you for your order"
 msgstr "Merci pour votre commande"
 
+msgid "You have completed the order"
+msgstr "Votre commande est complétée"
+
+msgid "Thank you for your purchase. Our team will be in touch shortly to confirm the details below."
+msgstr "Merci pour votre achat. Notre équipe vous contactera sous peu pour confirmer les détails ci-dessous."
+
 msgid "You have a new order"
 msgstr "Vous avez une nouvelle commande"
+
+msgid "A new order has arrived"
+msgstr "Une nouvelle commande vient d’arriver"
+
+msgid "The configuration below was just submitted — review the details and follow up with the customer."
+msgstr "La configuration ci-dessous vient d’être soumise — consultez les détails et effectuez le suivi auprès du client."
 
 msgid "A new order has been received — take a look at the details below."
 msgstr "Une nouvelle commande a été reçue — consultez les détails ci-dessous."

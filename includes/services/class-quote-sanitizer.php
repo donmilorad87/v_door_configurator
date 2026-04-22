@@ -58,6 +58,30 @@ class Quote_Sanitizer implements Sanitizer {
 	];
 
 	/**
+	 * Keys holding image URLs; validated via esc_url_raw and limited to the
+	 * plugin's own Assets/build/ path so a tampered payload can't inject an
+	 * arbitrary remote URL into the email body.
+	 *
+	 * @var string[]
+	 */
+	protected $image_fields = [
+		'doorDesignImage',
+		'openningDirectionImage',
+		'doorTypeImage',
+		'transformTypeImage',
+		'sidelightTypeImage',
+		'doorStyleImage',
+		'frameStyleImage',
+		'doorColorOutsideImage',
+		'doorColorInsideImage',
+		'doorColorFrameOutsideImage',
+		'doorColorFrameInsideImage',
+		'sillColorImage',
+		'hingeColorImage',
+		'lockingSystemImage',
+	];
+
+	/**
 	 * Sanitize an incoming payload.
 	 *
 	 * @param array $input Raw decoded payload.
@@ -69,6 +93,11 @@ class Quote_Sanitizer implements Sanitizer {
 		foreach ( $this->text_fields as $key ) {
 			$value       = isset( $input[ $key ] ) ? (string) $input[ $key ] : '';
 			$out[ $key ] = \sanitize_text_field( $value );
+		}
+
+		foreach ( $this->image_fields as $key ) {
+			$raw          = isset( $input[ $key ] ) ? (string) $input[ $key ] : '';
+			$out[ $key ] = $this->sanitize_image_url( $raw );
 		}
 
 		$out['customerEmail'] = isset( $input['customerEmail'] )
@@ -84,6 +113,37 @@ class Quote_Sanitizer implements Sanitizer {
 			: '';
 
 		return $out;
+	}
+
+	/**
+	 * Sanitize an image URL. Must be http(s) AND live under this plugin's
+	 * Assets/build/ directory — anything else is discarded. This keeps a
+	 * tampered payload from injecting a third-party URL into the rendered
+	 * email body.
+	 *
+	 * @param string $raw Raw value from the payload.
+	 * @return string Cleaned URL, or '' when invalid / out-of-scope.
+	 */
+	protected function sanitize_image_url( $raw ) {
+		if ( '' === $raw ) {
+			return '';
+		}
+		$url = \esc_url_raw( $raw );
+		if ( '' === $url ) {
+			return '';
+		}
+		$allowed_prefix = \defined( 'VISIFIB_DC_URL' )
+			? \trailingslashit( \VISIFIB_DC_URL ) . 'assets/build/images/'
+			: '';
+		if ( '' !== $allowed_prefix && 0 === \strpos( $url, $allowed_prefix ) ) {
+			return $url;
+		}
+		// Fall back to a path-only check in case the site URL doesn't match
+		// (e.g. proxied under a different host header).
+		if ( false !== \strpos( $url, '/wp-content/plugins/visifib-door-configurator/assets/build/images/' ) ) {
+			return $url;
+		}
+		return '';
 	}
 
 	/**

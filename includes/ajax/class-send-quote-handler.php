@@ -144,13 +144,12 @@ class Send_Quote_Handler extends Ajax_Handler {
 		$customer_locale = $this->customer_locale( $payload );
 		$factory         = $this->mailer_factory;
 
+		$admin_body    = $this->email_builder->build( $sanitized, $admin_locale, 'admin' );
+		$customer_body = $this->email_builder->build( $sanitized, $customer_locale, 'customer' );
+
 		try {
 			// 1) Admin notification — always French, regardless of customer
 			//    locale. Hard-error on failure; the shop needs this email.
-			$admin_body    = $this->email_builder->build( $sanitized, $admin_locale, 'admin' );
-			// Pass the raw msgid — localized_string() does the translation in
-			// the admin locale. Wrapping in __() here would translate in the
-			// current request locale, which isn't what we want.
 			$admin_subject = $this->localized_string(
 				$admin_locale,
 				'New Order Received - %s',
@@ -192,7 +191,6 @@ class Send_Quote_Handler extends Ajax_Handler {
 		// 2) Customer confirmation — in the customer's language.
 		//    Best-effort: log but don't fail the request if delivery errors.
 		try {
-			$customer_body    = $this->email_builder->build( $sanitized, $customer_locale, 'customer' );
 			$customer_subject = $this->localized_string(
 				$customer_locale,
 				'Order confirmation'

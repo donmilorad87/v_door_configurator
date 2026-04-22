@@ -22,14 +22,14 @@ namespace Visifib\Door_Configurator\Services;
  */
 class Quote_Email_Builder {
 
-	const OUTER_BG    = '#f5f3ef';
+	const OUTER_BG    = '#f1f2f4';
 	const CARD_BG     = '#ffffff';
-	const DIVIDER     = '#e5e2db';
-	const INK         = '#191919';
-	const INK_MUTED   = '#4a4a4a';
-	const SECONDARY   = '#6b6b6b';
-	const ACCENT      = '#b9b8a8';
-	const ALT_ROW     = '#fafaf7';
+	const DIVIDER     = '#e3e5e8';
+	const INK         = '#111215';
+	const INK_MUTED   = '#3d4046';
+	const SECONDARY   = '#6a6e74';
+	const ACCENT      = '#9b9fa6';
+	const ALT_ROW     = '#f8f9fa';
 
 	const LOGO_DARK   = 'https://www.visifib.ca/wp-content/uploads/2026/04/download.jpeg';
 	const LOGO_WHITE  = 'https://www.visifib.ca/wp-content/uploads/2025/08/Visifib-logosb.svg';
@@ -150,19 +150,20 @@ class Quote_Email_Builder {
 		$sections_html = $this->render_sections( $this->sections_for_data( $data, $locale ) );
 
 		if ( 'admin' === $audience ) {
-			$greeting_title = \__( 'You have a new order', 'visifib-door-configurator' );
-			$greeting_body  = \__( 'A new order has been received — take a look at the details below.', 'visifib-door-configurator' );
+			$greeting_title = \__( 'A new order has arrived', 'visifib-door-configurator' );
+			$greeting_body  = \__( 'The configuration below was just submitted — review the details and follow up with the customer.', 'visifib-door-configurator' );
 		} else {
-			$greeting_title = \__( 'Thank you for your order', 'visifib-door-configurator' );
-			$greeting_body  = \__( 'We have received your door configuration. Our team will follow up with a personalized quote shortly.', 'visifib-door-configurator' );
+			$greeting_title = \__( 'You have completed the order', 'visifib-door-configurator' );
+			$greeting_body  = \__( 'Thank you for your purchase. Our team will be in touch shortly to confirm the details below.', 'visifib-door-configurator' );
 		}
 
 		$details_kicker = \__( 'Order summary', 'visifib-door-configurator' );
-		$details_head   = \__( 'Order details', 'visifib-door-configurator' );
+		$details_head   = \__( 'Order details:', 'visifib-door-configurator' );
 
-		$footer_phone = '450-803-2657';
-		$footer_addr  = '24 Arpin, Lanoraie, Quebec, Canada, J0K 1E0';
-		$footer_email = 'info@visifib.ca';
+		$footer_contact = 'Daniel';
+		$footer_phone   = '450-803-2657';
+		$footer_addr    = '24 Arpin, Lanoraie, Quebec, Canada, J0K 1E0';
+		$footer_email   = 'info@visifib.ca';
 
 		\ob_start();
 		?>
@@ -235,6 +236,7 @@ class Quote_Email_Builder {
 							</p>
 							<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#cfcfcf;line-height:1.9;">
 								<?php echo \esc_html( $footer_addr ); ?><br />
+								<span style="color:#ffffff;"><?php echo \esc_html( $footer_contact ); ?></span><br />
 								<a href="tel:<?php echo \esc_attr( \preg_replace( '/\D+/', '', $footer_phone ) ); ?>"
 									style="color:#cfcfcf;text-decoration:none;"><?php echo \esc_html( $footer_phone ); ?></a><br />
 								<a href="mailto:<?php echo \esc_attr( $footer_email ); ?>"
@@ -267,9 +269,12 @@ class Quote_Email_Builder {
 	/**
 	 * Render the data sections as a sequence of small-caps section headers
 	 * and striped 2-column tables. The label column carries a right border
-	 * so the two sides are visually separated by a vertical line.
+	 * so the two sides are visually separated by a vertical line. Rows may
+	 * include an optional third element containing an image URL — when set,
+	 * a 48×48 thumbnail is shown next to the value (inline table so MSO
+	 * doesn't break the side-by-side layout).
 	 *
-	 * @param array<string, array<int, array{0:string,1:string}>> $sections Prepared section map.
+	 * @param array<string, array<int, array{0:string,1:string,2?:string}>> $sections Prepared section map.
 	 * @return string
 	 */
 	protected function render_sections( array $sections ) {
@@ -285,15 +290,50 @@ class Quote_Email_Builder {
 				$bg    = ( 0 === $i % 2 ) ? self::CARD_BG : self::ALT_ROW;
 				$label = isset( $row[0] ) ? (string) $row[0] : '';
 				$value = isset( $row[1] ) ? (string) $row[1] : '';
+				$image = isset( $row[2] ) ? (string) $row[2] : '';
+				// Rows carrying a thumbnail center both cells vertically —
+				// the email-safe equivalent of `display:flex; align-items:
+				// center`. Rows without an image keep the top-aligned
+				// typographic look (labels can wrap onto multiple lines).
+				$v_align = '' !== $image ? 'middle' : 'top';
 				$out  .= '<tr style="background:' . \esc_attr( $bg ) . ';">';
-				$out  .= '<td style="padding:14px 18px;font-family:Helvetica,Arial,sans-serif;font-size:13px;color:' . \esc_attr( self::SECONDARY ) . ';width:44%;vertical-align:top;border-right:1px solid ' . \esc_attr( self::DIVIDER ) . ';border-bottom:1px solid ' . \esc_attr( self::DIVIDER ) . ';">' . \esc_html( $label ) . '</td>';
-				$out  .= '<td style="padding:14px 18px;font-family:Georgia,\'Times New Roman\',serif;font-size:15px;color:' . \esc_attr( self::INK ) . ';vertical-align:top;border-bottom:1px solid ' . \esc_attr( self::DIVIDER ) . ';">' . \esc_html( $value ) . '</td>';
+				$out  .= '<td style="padding:14px 18px;font-family:Helvetica,Arial,sans-serif;font-size:13px;color:' . \esc_attr( self::SECONDARY ) . ';width:44%;vertical-align:' . \esc_attr( $v_align ) . ';border-right:1px solid ' . \esc_attr( self::DIVIDER ) . ';border-bottom:1px solid ' . \esc_attr( self::DIVIDER ) . ';">' . \esc_html( $label ) . '</td>';
+				$out  .= '<td style="padding:14px 18px;font-family:Georgia,\'Times New Roman\',serif;font-size:15px;color:' . \esc_attr( self::INK ) . ';vertical-align:' . \esc_attr( $v_align ) . ';border-bottom:1px solid ' . \esc_attr( self::DIVIDER ) . ';">';
+				$out  .= $this->value_cell_html( $value, $image );
+				$out  .= '</td>';
 				$out  .= '</tr>';
 				++$i;
 			}
 			$out .= '</table>';
 		}
 		return $out;
+	}
+
+	/**
+	 * Render the contents of a value cell. When an image URL is supplied,
+	 * the thumbnail is placed left of the text inside a two-column inner
+	 * table so MSO / legacy Outlook respects the alignment. The image is
+	 * sized by max-height only (72 px) with width:auto — door-configurator
+	 * assets are portrait, so the natural aspect ratio is preserved and
+	 * the thumbnail shows the full image instead of a cropped square.
+	 *
+	 * @param string $value Translated value text.
+	 * @param string $image Optional image URL.
+	 * @return string
+	 */
+	protected function value_cell_html( $value, $image ) {
+		if ( '' === $image ) {
+			return \esc_html( $value );
+		}
+		return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>'
+			. '<td style="padding:0 14px 0 0;vertical-align:middle;">'
+			. '<img src="' . \esc_url( $image ) . '" alt="" height="72" '
+			. 'style="display:block;height:72px;width:auto;max-height:72px;border:1px solid ' . \esc_attr( self::DIVIDER )
+			. ';border-radius:4px;" />'
+			. '</td>'
+			. '<td style="vertical-align:middle;font-family:Georgia,\'Times New Roman\',serif;font-size:15px;color:'
+			. \esc_attr( self::INK ) . ';">' . \esc_html( $value ) . '</td>'
+			. '</tr></table>';
 	}
 
 	/**
@@ -314,43 +354,47 @@ class Quote_Email_Builder {
 		$special_sidelight = $has_sidelight && 'Special Width' === ( isset( $data['sidelightWidth'] ) ? (string) $data['sidelightWidth'] : '' );
 		$has_custom_frame  = isset( $data['customFrameHeight'] ) && '' !== (string) $data['customFrameHeight'];
 
-		$dimension = [
-			[ \__( 'Door Width', 'visifib-door-configurator' ), $this->v( $data, 'doorWidth', $locale ) ],
-			[ \__( 'Door Height', 'visifib-door-configurator' ), $this->v( $data, 'doorHeight', $locale ) ],
-			[ \__( 'Frame Width', 'visifib-door-configurator' ), $this->v( $data, 'frameWidth', $locale ) ],
-			[ \__( 'Frame Height', 'visifib-door-configurator' ), $this->v( $data, 'frameHeight', $locale ) ],
-		];
-		if ( $has_custom_frame ) {
-			$dimension[] = [ \__( 'Custom Frame Height', 'visifib-door-configurator' ), $this->v( $data, 'customFrameHeight', $locale, false ) ];
-		}
-		$dimension[] = [ \__( 'Frame Depth', 'visifib-door-configurator' ), $this->v( $data, 'frameDepth', $locale ) ];
-		$dimension[] = [ \__( 'Brickmould', 'visifib-door-configurator' ), $this->v( $data, 'brickmould', $locale ) ];
+		// Dimensions section — width group, height group, then frame depth
+		// + brickmould. No images — all text-only.
+		$dimension = [];
+
+		$dimension[] = [ \__( 'Door Width', 'visifib-door-configurator' ), $this->v( $data, 'doorWidth', $locale ) ];
 		if ( $has_sidelight ) {
 			$dimension[] = [ \__( 'Sidelight Width', 'visifib-door-configurator' ), $this->v( $data, 'sidelightWidth', $locale ) ];
 			if ( $special_sidelight ) {
 				$dimension[] = [ \__( 'Number of inches', 'visifib-door-configurator' ), $this->v( $data, 'specialSidelightWidth', $locale ) ];
 			}
 		}
+		$dimension[] = [ \__( 'Frame Width', 'visifib-door-configurator' ), $this->v( $data, 'frameWidth', $locale ) ];
+
+		$dimension[] = [ \__( 'Door Height', 'visifib-door-configurator' ), $this->v( $data, 'doorHeight', $locale ) ];
+		if ( $has_custom_frame ) {
+			$dimension[] = [ \__( 'Custom Frame Height', 'visifib-door-configurator' ), $this->v( $data, 'customFrameHeight', $locale, false ) ];
+		}
+		$dimension[] = [ \__( 'Frame Height', 'visifib-door-configurator' ), $this->v( $data, 'frameHeight', $locale ) ];
+
+		$dimension[] = [ \__( 'Frame Depth', 'visifib-door-configurator' ), $this->v( $data, 'frameDepth', $locale ) ];
+		$dimension[] = [ \__( 'Brickmould', 'visifib-door-configurator' ), $this->v( $data, 'brickmould', $locale ) ];
 
 		$color = [];
 		$color[] = [ \__( 'Door Color Outside Type', 'visifib-door-configurator' ), $this->v( $data, 'doorColorOutsideType', $locale ) ];
 		if ( $this->has_actual_color( $data, 'doorColorOutsideType' ) ) {
-			$color[] = [ \__( 'Door Color Outside', 'visifib-door-configurator' ), $this->v( $data, 'doorColorOutside', $locale ) ];
+			$color[] = $this->row_with_image( $data, \__( 'Door Color Outside', 'visifib-door-configurator' ), 'doorColorOutside', $locale );
 		}
 		$color[] = [ \__( 'Door Color Inside Type', 'visifib-door-configurator' ), $this->v( $data, 'doorColorInsideType', $locale ) ];
 		if ( $this->has_actual_color( $data, 'doorColorInsideType' ) ) {
-			$color[] = [ \__( 'Door Color Inside', 'visifib-door-configurator' ), $this->v( $data, 'doorColorInside', $locale ) ];
+			$color[] = $this->row_with_image( $data, \__( 'Door Color Inside', 'visifib-door-configurator' ), 'doorColorInside', $locale );
 		}
 		$color[] = [ \__( 'Door Color Frame Outside Type', 'visifib-door-configurator' ), $this->v( $data, 'doorColorFrameOutsideType', $locale ) ];
 		if ( $this->has_actual_color( $data, 'doorColorFrameOutsideType' ) ) {
-			$color[] = [ \__( 'Door Color Frame Outside', 'visifib-door-configurator' ), $this->v( $data, 'doorColorFrameOutside', $locale ) ];
+			$color[] = $this->row_with_image( $data, \__( 'Door Color Frame Outside', 'visifib-door-configurator' ), 'doorColorFrameOutside', $locale );
 		}
 		$color[] = [ \__( 'Door Color Frame Inside Type', 'visifib-door-configurator' ), $this->v( $data, 'doorColorFrameInsideType', $locale ) ];
 		if ( $this->has_actual_color( $data, 'doorColorFrameInsideType' ) ) {
-			$color[] = [ \__( 'Door Color Frame Inside', 'visifib-door-configurator' ), $this->v( $data, 'doorColorFrameInside', $locale ) ];
+			$color[] = $this->row_with_image( $data, \__( 'Door Color Frame Inside', 'visifib-door-configurator' ), 'doorColorFrameInside', $locale );
 		}
-		$color[] = [ \__( 'Sill Color', 'visifib-door-configurator' ), $this->v( $data, 'sillColor', $locale ) ];
-		$color[] = [ \__( 'Hinge Color', 'visifib-door-configurator' ), $this->v( $data, 'hingeColor', $locale ) ];
+		$color[] = $this->row_with_image( $data, \__( 'Sill Color', 'visifib-door-configurator' ), 'sillColor', $locale );
+		$color[] = $this->row_with_image( $data, \__( 'Hinge Color', 'visifib-door-configurator' ), 'hingeColor', $locale );
 
 		return [
 			\__( 'Customer Data', 'visifib-door-configurator' ) => [
@@ -362,24 +406,47 @@ class Quote_Email_Builder {
 				[ \__( 'Special Requirements', 'visifib-door-configurator' ), $this->v( $data, 'specialRequirements', $locale, false ) ],
 			],
 			\__( 'Door Design', 'visifib-door-configurator' ) => [
-				[ \__( 'Door Design', 'visifib-door-configurator' ), $this->v( $data, 'doorDesign', $locale ) ],
+				$this->row_with_image( $data, \__( 'Door Design', 'visifib-door-configurator' ), 'doorDesign', $locale ),
 			],
 			\__( 'Door System', 'visifib-door-configurator' ) => [
-				[ \__( 'Opening Direction', 'visifib-door-configurator' ), $this->v( $data, 'openningDirection', $locale ) ],
-				[ \__( 'Door Type', 'visifib-door-configurator' ), $this->v( $data, 'doorType', $locale ) ],
-				[ \__( 'Transform Type', 'visifib-door-configurator' ), $this->v( $data, 'transformType', $locale ) ],
-				[ \__( 'Sidelight Type', 'visifib-door-configurator' ), $this->v( $data, 'sidelightType', $locale ) ],
+				$this->row_with_image( $data, \__( 'Opening Direction', 'visifib-door-configurator' ), 'openningDirection', $locale ),
+				$this->row_with_image( $data, \__( 'Door Type', 'visifib-door-configurator' ), 'doorType', $locale ),
+				$this->row_with_image( $data, \__( 'Transform Type', 'visifib-door-configurator' ), 'transformType', $locale ),
+				$this->row_with_image( $data, \__( 'Sidelight Type', 'visifib-door-configurator' ), 'sidelightType', $locale ),
 			],
 			\__( 'Dimensions', 'visifib-door-configurator' ) => $dimension,
 			\__( 'Styles', 'visifib-door-configurator' )    => [
-				[ \__( 'Door Style', 'visifib-door-configurator' ), $this->v( $data, 'doorStyle', $locale ) ],
-				[ \__( 'Frame Style', 'visifib-door-configurator' ), $this->v( $data, 'frameStyle', $locale ) ],
+				$this->row_with_image( $data, \__( 'Door Style', 'visifib-door-configurator' ), 'doorStyle', $locale ),
+				$this->row_with_image( $data, \__( 'Frame Style', 'visifib-door-configurator' ), 'frameStyle', $locale ),
 			],
 			\__( 'Color', 'visifib-door-configurator' )     => $color,
 			\__( 'Hardware', 'visifib-door-configurator' )  => [
 				[ \__( 'Lock Type', 'visifib-door-configurator' ), $this->v( $data, 'lockingType', $locale ) ],
-				[ \__( 'Locking System', 'visifib-door-configurator' ), $this->v( $data, 'lockingSystem', $locale ) ],
+				$this->row_with_image( $data, \__( 'Locking System', 'visifib-door-configurator' ), 'lockingSystem', $locale ),
 			],
+		];
+	}
+
+	/**
+	 * Build a row tuple that carries the translated value and (when present)
+	 * the URL of the companion image uploaded from the configurator. The
+	 * image key is conventionally the value key + 'Image' — that mirrors
+	 * the React `*Image` formData slots and the sanitizer's image-field
+	 * whitelist.
+	 *
+	 * @param array  $data     Sanitized payload.
+	 * @param string $label    Translated row label.
+	 * @param string $value_key Value payload key.
+	 * @param string $locale   WP locale for value translation.
+	 * @return array{0:string,1:string,2:string}
+	 */
+	protected function row_with_image( array $data, $label, $value_key, $locale ) {
+		$image_key = $value_key . 'Image';
+		$image     = isset( $data[ $image_key ] ) ? (string) $data[ $image_key ] : '';
+		return [
+			$label,
+			$this->v( $data, $value_key, $locale ),
+			$image,
 		];
 	}
 

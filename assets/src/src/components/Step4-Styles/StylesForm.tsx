@@ -57,7 +57,10 @@ const StylesForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onN
                 <div
                   key={index}
                   className={`image-option ${item.value === formData[section.stateKey as keyof FormData] ? 'selected' : ''}`}
-                  onClick={() => onFormChange(section.stateKey as keyof FormData, item.value)}
+                  onClick={() => {
+                    onFormChange(section.stateKey as keyof FormData, item.value)
+                    onFormChange(`${section.stateKey}Image`, item.image)
+                  }}
                 >
                   <div className='image-wrapper'>
                     <img src={item.image} alt={item.value} />

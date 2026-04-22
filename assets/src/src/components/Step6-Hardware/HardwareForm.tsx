@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import './HardwareForm.scss'
 import { constants } from '../../../constants'
 import { mulipointSystems } from './hardware'
+import { translateValue } from '../../data/translateValue'
 
 interface FormData {
   lockingType: string // Tabular or Mulipoint
@@ -24,7 +25,8 @@ const tubularSystems = [
 const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNext, onPrev }) => {
 
   useEffect(() => {
-    onFormChange('lockingSystem', ''); // on Tab change, reset the selected system
+    onFormChange('lockingSystem', '');
+    onFormChange('lockingSystemImage', '');
   }, [formData.lockingType])
 
   return (
@@ -41,13 +43,13 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
           <div
             className={`form-tab ${formData.lockingType === 'Tubular' ? 'selected' : ''}`}
             onClick={() => onFormChange('lockingType', "Tubular")}>
-            Tubular
+            {translateValue('Tubular')}
           </div>
 
           <div
             className={`form-tab ${formData.lockingType === 'Mulipoint' ? 'selected' : ''}`}
             onClick={() => onFormChange('lockingType', "Mulipoint")}>
-            Multipoint
+            {translateValue('Mulipoint')}
           </div>
 
         </div>
@@ -58,10 +60,13 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
               <button
                 key={index}
                 className={`button-option ${item.value === formData.lockingSystem ? 'selected' : ''}`}
-                onClick={() => onFormChange('lockingSystem', item.value)}
+                onClick={() => {
+                  onFormChange('lockingSystem', item.value)
+                  onFormChange('lockingSystemImage', '')
+                }}
 
               >
-                {item.value}
+                {translateValue(item.value)}
               </button>
             ))}
           </div>
@@ -77,12 +82,15 @@ const ColorForm: React.FC<DoorSystemFormProps> = ({ formData, onFormChange, onNe
               <div
                 key={index}
                 className={`image-option ${item.value === formData.lockingSystem ? 'selected' : ''}`}
-                onClick={() => onFormChange("lockingSystem", item.value)}
+                onClick={() => {
+                  onFormChange("lockingSystem", item.value)
+                  onFormChange("lockingSystemImage", item.image)
+                }}
               >
                 <div className='image-wrapper'>
-                  <img src={item.image} alt={item.value} />
+                  <img src={item.image} alt={translateValue(item.value)} />
                 </div>
-                <span className='image-label'>{item.value}</span>
+                <span className='image-label'>{translateValue(item.value)}</span>
               </div>
             ))}
           </div>

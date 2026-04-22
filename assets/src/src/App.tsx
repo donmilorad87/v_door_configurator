@@ -23,16 +23,26 @@ const steps = [
   { id: 8, label: 'Complete' }
 ]
 
+// Seed the *Image defaults alongside the default values so a customer who
+// never clicks an option still has the matching image URL in their payload.
+// Without this, the email body shows no thumbnail next to Door Design,
+// Opening Direction, etc., because the *Image field stays empty.
+const BASE = constants.base_url
+
 const initialState = {
   // Step 1: Door Design
   doorDesign: 'Ace',
-  doorDesignImage: '',
+  doorDesignImage: `${BASE}/images/door-designs/ace.png`,
 
   // Step 2: Door System
-  openningDirection: 'Left Swing', // Left Swing, Right Swing
-  doorType: 'Single Door', // Single Door, Double Door
-  transformType: 'None', // None, Rectangle
-  sidelightType: 'None', // None, Left, Right, Both
+  openningDirection: 'Left Swing',
+  openningDirectionImage: `${BASE}/images/door-system/left-swing.png`,
+  doorType: 'Single Door',
+  doorTypeImage: `${BASE}/images/door-system/single-door.png`,
+  transformType: 'None',
+  transformTypeImage: `${BASE}/images/door-system/none.png`,
+  sidelightType: 'None',
+  sidelightTypeImage: `${BASE}/images/door-system/none.png`,
 
   // Step 3: Dimensions
   doorWidth: '28"',
@@ -42,34 +52,43 @@ const initialState = {
   customFrameHeight: '',
   frameDepth: '4-9/16"',
   brickmould: 'No Brickmould',
-  sidelightWidth: '12"',           // '12"' | '14"' | 'Special Width'
-  specialSidelightWidth: '',       // numeric string; only used when sidelightWidth === 'Special Width'
+  sidelightWidth: '12"',
+  specialSidelightWidth: '',
 
   // Step 4: Styles
-  doorStyle: 'Mahogany', // Mahogany, Smooth
-  frameStyle: 'Mahogany', // Mahogany, Smooth, Oak, Maple
+  doorStyle: 'Mahogany',
+  doorStyleImage: `${BASE}/images/door-styles/mahogany.png`,
+  frameStyle: 'Mahogany',
+  frameStyleImage: `${BASE}/images/door-styles/mahogany.png`,
 
   // Step 5: Color
-  doorColorOutsideType: "Unfinished", // Unfinished, Painted, Stained
+  doorColorOutsideType: "Unfinished",
   doorColorOutside: "",
+  doorColorOutsideImage: "",
 
-  doorColorInsideType: "Unfinished", // Unfinished, Painted, Stained
+  doorColorInsideType: "Unfinished",
   doorColorSameColorToOutside: false,
   doorColorInside: "",
+  doorColorInsideImage: "",
 
-  doorColorFrameOutsideType: "Unfinished", // Unfinished, Painted, Stained
+  doorColorFrameOutsideType: "Unfinished",
   doorColorFrameOutside: "",
+  doorColorFrameOutsideImage: "",
 
-  doorColorFrameInsideType: "Unfinished", // Unfinished, Painted, Stained
+  doorColorFrameInsideType: "Unfinished",
   doorColorFrameSameColorToOutside: false,
   doorColorFrameInside: "",
+  doorColorFrameInsideImage: "",
 
-  sillColor: 'Black', // Black, Mill Finish
-  hingeColor: 'Matte Black', // Matte Black, Satin Nickel
+  sillColor: 'Black',
+  sillColorImage: `${BASE}/images/door-colors/sill/black.png`,
+  hingeColor: 'Matte Black',
+  hingeColorImage: `${BASE}/images/door-colors/hinge/matte-black.png`,
 
-  // Step 6: Hardware
-  lockingType: "", // Tabular, Mulipoint
+  // Step 6: Hardware — Tubular default has no image; only Multipoint carries one.
+  lockingType: "",
   lockingSystem: 'Single Bore Passage Only',
+  lockingSystemImage: '',
 
   // Step 7: Quote
   customerName: '',
