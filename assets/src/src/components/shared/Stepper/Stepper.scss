@@ -1,0 +1,85 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.Stepper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-lg;
+  overflow: hidden;
+  min-height: $stepper-min-height;
+
+  .step {
+    @include flex-column;
+    align-items: center;
+    flex: 1;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .step-circle {
+    width: $step-circle-size;
+    height: $step-circle-size;
+    border-radius: 50%;
+    @include flex-center;
+    font-weight: bold;
+    font-size: $font-size-base;
+    margin-bottom: 8px;
+    transition: all $transition-duration ease;
+    cursor: pointer;
+
+    &.completed {
+      @include step-state($color-success);
+    }
+
+    &.active {
+      @include step-state($color-active);
+    }
+
+    &.pending {
+      @include step-state($color-pending);
+    }
+  }
+
+  .step-label {
+    font-size: $font-size-xs;
+    font-weight: bold;
+    text-align: center;
+    transition: all $transition-duration ease;
+    white-space: nowrap;
+    line-height: 1.2;
+    font-size: $font-size-base;
+
+    &.completed {
+      color: $color-active;
+    }
+
+    &.active {
+      color: $color-active;
+    }
+
+    &.pending {
+      color: $color-pending;
+    }
+  }
+
+  .step-line {
+    height: 2px;
+    flex: 1;
+    margin: -20px 8px 8px 8px;
+    transition: all $transition-duration ease;
+
+    &.completed {
+      background-color: $color-success;
+    }
+
+    &.active {
+      background-color: $color-active;
+    }
+
+    &.pending {
+      background-color: $color-pending;
+    }
+  }
+}

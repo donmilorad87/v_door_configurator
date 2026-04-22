@@ -1,0 +1,50 @@
+// Color Variables
+$color-primary: #2563eb;
+$color-primary-hover: #1d4ed8;
+$color-secondary: #6b7280;
+$color-secondary-hover: #4b5563;
+$color-white: white;
+$color-text-primary: #374151;
+$color-text-secondary: #6b7280;
+$color-error: #dc2626;
+$color-success: #57d25b;
+$color-border: #d5d5d5;
+$color-completed: #2563eb;
+$color-active: #000000;
+$color-pending: #9ca3af;
+
+// Background Colors
+$color-bg-primary: #e3e3e3;
+$color-bg-secondary: #242424;
+$color-bg-light: #ffffff;
+$color-bg-disabled: #f5f5f5;
+
+// Global Text Colors
+$color-text-global-primary: #333;
+$color-text-global-secondary: rgba(255, 255, 255, 0.87);
+
+// Spacing Variables
+$spacing-xs: 0.125rem;
+$spacing-sm: 0.25rem;
+$spacing-base: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2rem;
+$spacing-xl: 3rem;
+
+// Typography Variables
+$font-family-base: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+$font-size-xs: 11px;
+$font-size-sm: 12px;
+$font-size-base: 14px;
+$font-size-lg: 2rem;
+
+// Layout Variables
+$border-radius: 6px;
+$transition-duration: 0.2s;
+$form-max-width: 500px;
+$step-circle-size: 40px;
+$step-min-width: 80px;
+$stepper-min-height: 80px;
+
+// Breakpoints
+$breakpoint-mobile: 768px;

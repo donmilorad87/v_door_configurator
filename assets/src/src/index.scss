@@ -1,0 +1,51 @@
+@use './styles/variables' as *;
+
+:root {
+  // font-family: $font-family-base;
+  // line-height: 1.5;
+  // font-weight: 400;
+  // color-scheme: light dark;
+  // color: $color-text-global-secondary;
+  // background-color: $color-bg-secondary;
+  // font-synthesis: none;
+  // text-rendering: optimizeLegibility;
+  // -webkit-font-smoothing: antialiased;
+  // -moz-osx-font-smoothing: grayscale;
+  // -webkit-text-size-adjust: 100%;
+
+  // React tooltip
+  --rt-color-white: #fff;
+  --rt-color-dark: #222;
+  --rt-color-success: #8dc572;
+  --rt-color-error: #be6464;
+  --rt-color-warning: #f0ad4e;
+  --rt-color-info: #337ab7;
+  --rt-opacity: 0.9;
+  --rt-transition-show-delay: 0.15s;
+  --rt-transition-closing-delay: 0.15s;
+}
+
+// body {
+//   display: flex;
+//   place-items: center;
+//   min-width: 320px;
+//   min-height: 100vh;
+//   background-color: $color-bg-primary;
+//   color: $color-text-global-primary;
+// }
+
+#react-root {
+  font-family: $font-family-base;
+  width: 100%;
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: $color-bg-light;
+  }
+}

@@ -1,0 +1,84 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.DoorSystemForm {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  .form-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+
+    .section-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+
+      .form-label {
+        white-space: nowrap;
+        width: auto;
+        margin: 10px 10px 10px 0;
+        font-weight: bold;
+
+        .required {
+          color: $color-error;
+        }
+      }
+
+      .form-divider {
+        width: 100%;
+        height: 1px;
+        background-color: $color-border;
+      }
+    }
+
+    .image-options {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+
+      .image-option {
+        display: flex;
+        width: 25%;
+        min-width: 155px;
+        max-width: 240px;
+        flex-direction: column;
+        align-items: center;
+        margin: 10px 30px 10px 0;
+        cursor: pointer;
+        border: 2px solid $color-border;
+        border-radius: 5px;
+
+        .image-wrapper {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 10px;
+          height: 180px;
+
+          img {
+            height: 100%;
+          }
+        }
+
+        &.selected {
+          border: 2px solid $color-active;
+          background-color: $color-bg-primary;
+        }
+
+        .image-label {
+          padding: 5px;
+          font-weight: bold;
+          font-size: $font-size-base;
+          // word-break: keep-all;
+          text-align: center;
+        }
+      }
+    }
+  }
+}

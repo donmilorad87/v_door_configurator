@@ -1,0 +1,54 @@
+@use './variables' as *;
+
+// Flexbox Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// Button Mixins
+@mixin button-base {
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: $border-radius;
+  font-weight: 500;
+  font-size: $font-size-base;
+  cursor: pointer;
+  transition: all $transition-duration ease;
+  min-width: 100px;
+}
+
+// Input Mixins
+@mixin input-base {
+  padding: 0.75rem;
+  border: 1px solid $color-border;
+  border-radius: $border-radius;
+  font-size: $font-size-base;
+  background-color: $color-white;
+  transition: border-color $transition-duration ease;
+}
+
+@mixin input-focus {
+  outline: none;
+  border-color: $color-primary;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+// Step State Mixins
+@mixin step-state($color) {
+  background-color: $color;
+  color: $color-white;
+}
+
+// Responsive Mixins
+@mixin mobile {
+  @media (max-width: $breakpoint-mobile) {
+    @content;
+  }
+}

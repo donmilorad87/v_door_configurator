@@ -1,0 +1,101 @@
+@use './styles/variables' as *;
+@use './styles/mixins' as *;
+
+.App {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: $spacing-lg;
+  background: $color-white;
+  color: #213547;              // defensive: themes force color:#fff on .entry-content
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;                  // defensive: theme overlays may cover the configurator
+
+  .app-title {
+    color: #1e3a8a; // Specific color for title
+    font-size: $font-size-lg;
+    font-weight: bold;
+    margin-bottom: $spacing-lg;
+    text-align: left;
+  }
+
+  .form-container {
+    margin-top: $spacing-lg;
+    display: flex;
+  }
+
+  .toast-error {
+    &.Toastify__toast {
+      width: auto;
+      padding: 10px;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: $spacing-base;
+    margin-top: $spacing-lg;
+  }
+
+  .toast-html {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+
+    * {
+      margin: 0;
+      padding: 0
+    }
+
+    p {
+      color: black;
+    }
+
+    .red {
+      color: red;
+    }
+
+    ul {
+      list-style: outside;
+      padding-left: 20px;
+      margin: 0;
+
+      li {
+        color: $color-text-secondary;
+        font-size: $font-size-base;
+        line-height: 1.6;
+        margin-bottom: $spacing-sm;
+      }
+    }
+  }
+
+  .btn {
+    @include button-base;
+
+    &-primary {
+      background-color: $color-primary;
+      color: $color-white;
+
+      &:hover {
+        background-color: $color-primary-hover;
+      }
+    }
+
+    &-secondary {
+      background-color: $color-secondary;
+      color: $color-white;
+
+      &:hover {
+        background-color: $color-secondary-hover;
+      }
+    }
+
+    &.disabled {
+      background-color: $color-bg-disabled;
+      color: $color-text-secondary;
+      cursor: not-allowed;
+    }
+  }
+}

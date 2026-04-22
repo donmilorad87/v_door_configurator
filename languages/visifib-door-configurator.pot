@@ -1,0 +1,292 @@
+# Copyright (C) 2026 Visifib
+# This file is distributed under the same license as the Visifib Door Configurator plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Visifib Door Configurator 1.0.0\n"
+"Report-Msgid-Bugs-To: https://visifib.ca/\n"
+"POT-Creation-Date: 2026-04-21 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: visifib-door-configurator\n"
+"X-Domain: visifib-door-configurator\n"
+
+#. Plugin Name of the plugin
+msgid "Visifib Door Configurator"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "Door Configurator"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "SMTP & Email"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "SMTP Host"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "SMTP Port"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "Encryption"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "SMTP Authentication"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "SMTP Username"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "SMTP Password"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "From Email"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "From Name"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "Recipient Email"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "SMTP credentials used by the quote-submission AJAX handler. Leave the password field blank to keep the previously saved value."
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "STARTTLS (port 587)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "SSL/TLS (port 465)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "None (not recommended)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "(saved — leave blank to keep)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "From Email is invalid; previous value kept."
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "Recipient Email is invalid; previous value kept."
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "Shortcode"
+msgstr ""
+
+#: templates/shortcode-root.php
+msgid "Go to Configurator"
+msgstr ""
+
+#: templates/shortcode-root.php
+msgid "Go"
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "Visifib Door Configurator: SMTP settings are not configured — quote submissions will fail until they are set."
+msgstr ""
+
+#: includes/admin/class-settings-page.php
+msgid "Configure now"
+msgstr ""
+
+#: includes/ajax/class-send-quote-handler.php
+msgid "Invalid payload."
+msgstr ""
+
+#: includes/ajax/class-send-quote-handler.php
+msgid "Invalid email address."
+msgstr ""
+
+#: includes/ajax/class-send-quote-handler.php
+msgid "SMTP is not configured. Please contact the site administrator."
+msgstr ""
+
+#: includes/ajax/class-send-quote-handler.php
+msgid "Failed to send email. Please try again later."
+msgstr ""
+
+#: includes/ajax/class-send-quote-handler.php
+msgid "Quote sent."
+msgstr ""
+
+#. translators: %s: customer name.
+#: includes/ajax/class-send-quote-handler.php
+msgid "New Order Received - %s"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "New Order Received"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Customer Data"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Name"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Email Address"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Phone Number"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Project Address"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Preferred Installation Date"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Special Requirements"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Door Design"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Door System"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Opening Direction"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Door Type"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Transform Type"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Sidelight Type"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Dimensions"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Door Width"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Door Height"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Frame Width"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Frame Height"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Custom Frame Height"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Frame Depth"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Brickmould"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Styles"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Door Style"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Frame Style"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Color"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Door Color Outside Type"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Door Color Outside"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Door Color Inside Type"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Door Color Inside"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Door Color Frame Outside Type"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Door Color Frame Outside"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Door Color Frame Inside Type"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Door Color Frame Inside"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Sill Color"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Hinge Color"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Hardware"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Lock Type"
+msgstr ""
+
+#: includes/services/class-quote-email-builder.php
+msgid "Locking System"
+msgstr ""

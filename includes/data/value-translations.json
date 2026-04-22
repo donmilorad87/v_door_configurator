@@ -1,0 +1,96 @@
+{
+	"_notes": "User-selectable value translations. English values (as sent by the React form) → French. Pure measurements ('28\"', '4-9/16\"') and product/model names in Multipoint hardware are intentionally left untranslated. Add more languages by adding a sibling key to the top-level object.",
+	"fr": {
+		"Left Swing": "Ouverture à gauche",
+		"Right Swing": "Ouverture à droite",
+
+		"Single Door": "Porte simple",
+		"Double Door": "Porte double",
+
+		"Rectangle": "Rectangulaire",
+		"None": "Aucun",
+		"Left": "Gauche",
+		"Right": "Droite",
+		"Both": "Les deux",
+
+		"Custom": "Personnalisé",
+
+		"Colonial Brickmould": "Cadre de brique colonial",
+		"Contemporary Brickmould": "Cadre de brique contemporain",
+		"Brickmould Extension": "Extension de cadre de brique",
+		"Loose Colonial Brickmould": "Cadre de brique colonial amovible",
+		"Loose Contemporary Brickmould": "Cadre de brique contemporain amovible",
+		"No Brickmould": "Sans cadre de brique",
+
+		"Special Width": "Largeur spéciale",
+
+		"Mahogany": "Acajou",
+		"Oak": "Chêne",
+		"Maple": "Érable",
+		"Smooth": "Lisse",
+
+		"Unfinished": "Non fini",
+		"Painted": "Peint",
+		"Stained": "Teint",
+
+		"Bright White": "Blanc éclatant",
+		"Ice White": "Blanc glace",
+		"Sandstone": "Grès",
+		"Maize": "Maïs",
+		"Canyon Clay": "Argile canyon",
+		"Pebble": "Galet",
+		"Dover Grey": "Gris Douvres",
+		"Sandalwood": "Bois de santal",
+		"Storm": "Tempête",
+		"Windswept Smoke": "Fumée balayée",
+		"Slate": "Ardoise",
+		"Midnight Surf": "Ressac minuit",
+		"Venetian Red": "Rouge vénitien",
+		"DB Red": "Rouge DB",
+		"Nutmeg": "Muscade",
+		"Commercial Brown": "Brun commercial",
+		"Forest Green": "Vert forêt",
+		"Dark Drift": "Dérive sombre",
+		"Saddle Brown": "Brun selle",
+		"Black": "Noir",
+		"Sable": "Zibeline",
+		"Wedgewood Blue": "Bleu Wedgewood",
+		"Old World Blue": "Bleu ancien monde",
+		"Chestnut Brown": "Brun châtaigne",
+		"Espresso": "Espresso",
+		"Iron Ore": "Minerai de fer",
+
+		"Alpaca": "Alpaga",
+		"Sweet Honey": "Miel doux",
+		"Antique Barrel": "Tonneau antique",
+		"Tea With Milk": "Thé au lait",
+		"Cashew": "Noix de cajou",
+		"Harvest": "Récolte",
+		"Auburn": "Auburn",
+		"Arabica": "Arabica",
+		"Acorn": "Gland",
+		"Cigar": "Cigare",
+		"Charcoal": "Charbon",
+		"Kenzie": "Kenzie",
+		"Rossi": "Rossi",
+		"Crimson": "Cramoisi",
+		"Denim": "Denim",
+		"Dusk": "Crépuscule",
+		"Brew": "Infusion",
+		"Bridle": "Bride",
+		"Midnight": "Minuit",
+		"Black Stain": "Teinture noire",
+
+		"Mill Finish": "Fini usine",
+
+		"Matte Black": "Noir mat",
+		"Satin Nickel": "Nickel satiné",
+
+		"Tubular": "Tubulaire",
+		"Mulipoint": "Multipoint",
+
+		"Single Bore Passage Only": "Passage à alésage simple seulement",
+		"Double Bore Deadbolt & Passage": "Pêne dormant double alésage et passage",
+		"Roller Latch": "Loquet à rouleau"
+	}
+}

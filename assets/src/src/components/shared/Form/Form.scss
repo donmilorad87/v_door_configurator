@@ -1,0 +1,77 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.main-form {
+  width: 100%;
+  margin: 0;
+
+  .form-grid {
+    @include flex-column;
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+  }
+
+  .form-field {
+    @include flex-column;
+
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .form-label {
+    font-weight: 500;
+    margin-bottom: $spacing-sm;
+    color: $color-text-primary;
+    font-size: $font-size-base;
+  }
+
+  .required {
+    color: $color-error;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    @include input-base;
+    width: 100%;
+    color: $color-text-primary;
+
+    &:focus {
+      @include input-focus;
+    }
+
+    &.disabled {
+      background-color: $color-bg-disabled;
+    }
+  }
+
+  // unstyle input type number
+  .form-input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .form-input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+    opacity: 1;
+  }
+
+  .unit-label {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    margin-top: $spacing-sm;
+  }
+
+  .low-value {
+    font-size: $font-size-base;
+    color: $color-text-secondary;
+    margin-top: $spacing-xs;
+  }
+
+  .absolute-label {
+    position: absolute;
+    right: 10px;
+    top: 30px;
+  }
+}

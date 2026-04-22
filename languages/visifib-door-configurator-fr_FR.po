@@ -1,0 +1,276 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Visifib Door Configurator 1.0.0\n"
+"Report-Msgid-Bugs-To: https://visifib.ca/\n"
+"POT-Creation-Date: 2026-04-21 00:00+0000\n"
+"PO-Revision-Date: 2026-04-21 00:00+0000\n"
+"Last-Translator: Visifib <info@visifib.ca>\n"
+"Language-Team: French <fr_FR@li.org>\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Visifib Door Configurator"
+msgstr "Configurateur de portes Visifib"
+
+msgid "Door Configurator"
+msgstr "Configurateur de portes"
+
+msgid "SMTP & Email"
+msgstr "SMTP et courriel"
+
+msgid "SMTP Host"
+msgstr "Hôte SMTP"
+
+msgid "SMTP Port"
+msgstr "Port SMTP"
+
+msgid "Encryption"
+msgstr "Chiffrement"
+
+msgid "SMTP Authentication"
+msgstr "Authentification SMTP"
+
+msgid "SMTP Username"
+msgstr "Nom d’utilisateur SMTP"
+
+msgid "SMTP Password"
+msgstr "Mot de passe SMTP"
+
+msgid "From Email"
+msgstr "Adresse d’expéditeur"
+
+msgid "From Name"
+msgstr "Nom de l’expéditeur"
+
+msgid "Admin From Email"
+msgstr "Adresse d’expéditeur (admin)"
+
+msgid "Admin From Name"
+msgstr "Nom de l’expéditeur (admin)"
+
+msgid "Admin From Email is invalid; previous value kept."
+msgstr "L’adresse d’expéditeur admin est invalide ; l’ancienne valeur a été conservée."
+
+msgid "Recipient Email"
+msgstr "Adresse du destinataire"
+
+msgid "SMTP credentials used by the quote-submission AJAX handler. Leave the password field blank to keep the previously saved value."
+msgstr "Identifiants SMTP utilisés par le gestionnaire AJAX d’envoi de devis. Laissez le champ mot de passe vide pour conserver la valeur précédemment enregistrée."
+
+msgid "STARTTLS (port 587)"
+msgstr "STARTTLS (port 587)"
+
+msgid "SSL/TLS (port 465)"
+msgstr "SSL/TLS (port 465)"
+
+msgid "None (not recommended)"
+msgstr "Aucun (non recommandé)"
+
+msgid "(saved — leave blank to keep)"
+msgstr "(enregistré — laissez vide pour conserver)"
+
+msgid "From Email is invalid; previous value kept."
+msgstr "L’adresse d’expéditeur est invalide ; l’ancienne valeur a été conservée."
+
+msgid "Recipient Email is invalid; previous value kept."
+msgstr "L’adresse du destinataire est invalide ; l’ancienne valeur a été conservée."
+
+msgid "Shortcode"
+msgstr "Code court"
+
+msgid "Go to Configurator"
+msgstr "Accéder au configurateur"
+
+msgid "Go"
+msgstr "Aller"
+
+msgid "Visifib Door Configurator: SMTP settings are not configured — quote submissions will fail until they are set."
+msgstr "Configurateur de portes Visifib : les paramètres SMTP ne sont pas configurés — les demandes de devis échoueront tant qu’ils ne sont pas renseignés."
+
+msgid "Configure now"
+msgstr "Configurer maintenant"
+
+msgid "Invalid payload."
+msgstr "Données invalides."
+
+msgid "Invalid email address."
+msgstr "Adresse courriel invalide."
+
+msgid "Sidelight Width is required when a sidelight is selected."
+msgstr "La largeur de la fenêtre latérale est requise lorsqu’une fenêtre latérale est sélectionnée."
+
+msgid "Special Sidelight Width is required (enter a whole number from 16 to 30)."
+msgstr "La largeur spéciale de la fenêtre latérale est requise (nombre entier de 16 à 30)."
+
+msgid "Special Sidelight Width must be between 16 and 30 inches."
+msgstr "La largeur spéciale de la fenêtre latérale doit être comprise entre 16 et 30 pouces."
+
+msgid "SMTP is not configured. Please contact the site administrator."
+msgstr "Le serveur SMTP n’est pas configuré. Veuillez contacter l’administrateur du site."
+
+msgid "Recipient email is missing or invalid."
+msgstr "L’adresse du destinataire est manquante ou invalide."
+
+msgid "Failed to send email. Please try again later."
+msgstr "Échec de l’envoi du courriel. Veuillez réessayer plus tard."
+
+msgid "Quote sent."
+msgstr "Devis envoyé."
+
+#. translators: %s: customer name.
+msgid "New Order Received - %s"
+msgstr "Nouvelle commande reçue — %s"
+
+#. translators: %s: customer name.
+msgid "Your door configurator order - %s"
+msgstr "Votre commande du configurateur de portes — %s"
+
+msgid "Order confirmation"
+msgstr "Confirmation de commande"
+
+msgid "Order details"
+msgstr "Détails de la commande"
+
+msgid "Order summary"
+msgstr "Récapitulatif"
+
+msgid "Thank you for your order"
+msgstr "Merci pour votre commande"
+
+msgid "You have a new order"
+msgstr "Vous avez une nouvelle commande"
+
+msgid "A new order has been received — take a look at the details below."
+msgstr "Une nouvelle commande a été reçue — consultez les détails ci-dessous."
+
+msgid "We have received your door configuration. Our team will follow up with a personalized quote shortly."
+msgstr "Nous avons bien reçu votre configuration de porte. Notre équipe vous contactera sous peu avec un devis personnalisé."
+
+msgid "New Order Received"
+msgstr "Nouvelle commande reçue"
+
+msgid "Customer Data"
+msgstr "Données du client"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Email Address"
+msgstr "Adresse courriel"
+
+msgid "Phone Number"
+msgstr "Numéro de téléphone"
+
+msgid "Project Address"
+msgstr "Adresse du projet"
+
+msgid "Preferred Installation Date"
+msgstr "Date d’installation souhaitée"
+
+msgid "Special Requirements"
+msgstr "Exigences particulières"
+
+msgid "Door Design"
+msgstr "Design de la porte"
+
+msgid "Door System"
+msgstr "Système de porte"
+
+msgid "Opening Direction"
+msgstr "Sens d’ouverture"
+
+msgid "Door Type"
+msgstr "Type de porte"
+
+msgid "Transform Type"
+msgstr "Type d’imposte"
+
+msgid "Sidelight Type"
+msgstr "Type de fenêtre latérale"
+
+msgid "Dimensions"
+msgstr "Dimensions"
+
+msgid "Door Width"
+msgstr "Largeur de la porte"
+
+msgid "Door Height"
+msgstr "Hauteur de la porte"
+
+msgid "Frame Width"
+msgstr "Largeur du cadre"
+
+msgid "Frame Height"
+msgstr "Hauteur du cadre"
+
+msgid "Custom Frame Height"
+msgstr "Hauteur de cadre personnalisée"
+
+msgid "Frame Depth"
+msgstr "Profondeur du cadre"
+
+msgid "Brickmould"
+msgstr "Cadre de brique"
+
+msgid "Sidelight Width"
+msgstr "Largeur de la fenêtre latérale"
+
+msgid "Special Sidelight Width"
+msgstr "Largeur spéciale de la fenêtre latérale"
+
+msgid "Number of inches"
+msgstr "Nombre de pouces"
+
+msgid "Styles"
+msgstr "Styles"
+
+msgid "Door Style"
+msgstr "Style de porte"
+
+msgid "Frame Style"
+msgstr "Style de cadre"
+
+msgid "Color"
+msgstr "Couleur"
+
+msgid "Door Color Outside Type"
+msgstr "Type de couleur extérieure de la porte"
+
+msgid "Door Color Outside"
+msgstr "Couleur extérieure de la porte"
+
+msgid "Door Color Inside Type"
+msgstr "Type de couleur intérieure de la porte"
+
+msgid "Door Color Inside"
+msgstr "Couleur intérieure de la porte"
+
+msgid "Door Color Frame Outside Type"
+msgstr "Type de couleur extérieure du cadre"
+
+msgid "Door Color Frame Outside"
+msgstr "Couleur extérieure du cadre"
+
+msgid "Door Color Frame Inside Type"
+msgstr "Type de couleur intérieure du cadre"
+
+msgid "Door Color Frame Inside"
+msgstr "Couleur intérieure du cadre"
+
+msgid "Sill Color"
+msgstr "Couleur du seuil"
+
+msgid "Hinge Color"
+msgstr "Couleur des charnières"
+
+msgid "Hardware"
+msgstr "Quincaillerie"
+
+msgid "Lock Type"
+msgstr "Type de serrure"
+
+msgid "Locking System"
+msgstr "Système de verrouillage"

@@ -1,0 +1,177 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.ColorForm {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    .form-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+
+        .section-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+
+            .form-label {
+                white-space: nowrap;
+                width: auto;
+                margin: 10px 10px 10px 0;
+                font-weight: bold;
+
+                .required {
+                    color: $color-error;
+                }
+            }
+
+            .form-divider {
+                width: 100%;
+                height: 1px;
+                background-color: $color-border;
+            }
+        }
+
+        .form-tabs {
+            width: auto;
+            display: grid;
+            box-sizing: border-box;
+            grid-template-columns: repeat(3, 122px);
+            grid-gap: 0.07rem;
+            border: 1px solid gray;
+            background-color: gray;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+
+            .form-tab {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 7px;
+                font-size: 13px;
+                font-weight: 500;
+                cursor: pointer;
+                background-color: $color-white;
+
+                &.selected {
+                    background-color: $color-bg-primary;
+                }
+            }
+        }
+
+        .selected-color {
+            font-size: $font-size-base;
+            padding-left: 5px;
+
+            span {
+                font-weight: bold;
+            }
+        }
+
+        .checkbox-field {
+            display: flex;
+            align-items: center;
+            padding: 5px;
+
+            label {
+                font-size: $font-size-base;
+            }
+
+            input {
+                appearance: none;
+                position: relative;
+                width: 20px;
+                height: 20px;
+                margin-right: 10px;
+                border: 1px solid $color-bg-secondary;
+                border-radius: 3px;
+                background-color: $color-white;
+                cursor: pointer;
+
+                &::before {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    text-align: center;
+                    white-space: pre;
+                    content: " ";
+                }
+
+                &:checked::before {
+                    background-color: $color-bg-secondary;
+                    content: "\2713";
+                    width: 100%;
+                    height: 100%;
+                    color: $color-white;
+                    position: absolute;
+                }
+            }
+
+        }
+
+        .image-options {
+            max-width: 600px;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+
+            &.wide-screen {
+                max-width: 100%;
+            }
+
+            .image-option {
+                display: flex;
+                padding: 3px;
+                min-height: 40px;
+                min-width: 50px;
+                flex-direction: column;
+                align-items: center;
+                margin: 5px 5px 5px 0;
+                cursor: pointer;
+                border: 2px solid $color-border;
+                border-radius: 5px;
+
+                &.default {
+                    height: 40px;
+                    width: 50px;
+                }
+
+                &.larger-1 {
+                    height: 65px;
+                    width: 85px;
+                }
+
+                &.larger-2 {
+                    width: 250px;
+                    height: 176px;
+                }
+
+                img {
+                    height: 100%;
+                    width: 100%;
+                }
+
+                &.selected {
+                    border: 2px solid $color-active;
+                    background-color: $color-bg-primary;
+                }
+
+                .image-label {
+                    padding: 5px;
+                    font-weight: bold;
+                    font-size: $font-size-base;
+                    text-align: center;
+                }
+
+                &.disabled {
+                    cursor: not-allowed;
+                }
+            }
+        }
+    }
+}

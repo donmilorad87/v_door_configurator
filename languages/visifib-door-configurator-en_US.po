@@ -1,0 +1,276 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Visifib Door Configurator 1.0.0\n"
+"Report-Msgid-Bugs-To: https://visifib.ca/\n"
+"POT-Creation-Date: 2026-04-21 00:00+0000\n"
+"PO-Revision-Date: 2026-04-21 00:00+0000\n"
+"Last-Translator: Visifib <info@visifib.ca>\n"
+"Language-Team: English <en_US@li.org>\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Visifib Door Configurator"
+msgstr "Visifib Door Configurator"
+
+msgid "Door Configurator"
+msgstr "Door Configurator"
+
+msgid "SMTP & Email"
+msgstr "SMTP & Email"
+
+msgid "SMTP Host"
+msgstr "SMTP Host"
+
+msgid "SMTP Port"
+msgstr "SMTP Port"
+
+msgid "Encryption"
+msgstr "Encryption"
+
+msgid "SMTP Authentication"
+msgstr "SMTP Authentication"
+
+msgid "SMTP Username"
+msgstr "SMTP Username"
+
+msgid "SMTP Password"
+msgstr "SMTP Password"
+
+msgid "From Email"
+msgstr "From Email"
+
+msgid "From Name"
+msgstr "From Name"
+
+msgid "Admin From Email"
+msgstr "Admin From Email"
+
+msgid "Admin From Name"
+msgstr "Admin From Name"
+
+msgid "Admin From Email is invalid; previous value kept."
+msgstr "Admin From Email is invalid; previous value kept."
+
+msgid "Recipient Email"
+msgstr "Recipient Email"
+
+msgid "SMTP credentials used by the quote-submission AJAX handler. Leave the password field blank to keep the previously saved value."
+msgstr "SMTP credentials used by the quote-submission AJAX handler. Leave the password field blank to keep the previously saved value."
+
+msgid "STARTTLS (port 587)"
+msgstr "STARTTLS (port 587)"
+
+msgid "SSL/TLS (port 465)"
+msgstr "SSL/TLS (port 465)"
+
+msgid "None (not recommended)"
+msgstr "None (not recommended)"
+
+msgid "(saved — leave blank to keep)"
+msgstr "(saved — leave blank to keep)"
+
+msgid "From Email is invalid; previous value kept."
+msgstr "From Email is invalid; previous value kept."
+
+msgid "Recipient Email is invalid; previous value kept."
+msgstr "Recipient Email is invalid; previous value kept."
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Go to Configurator"
+msgstr "Go to Configurator"
+
+msgid "Go"
+msgstr "Go"
+
+msgid "Visifib Door Configurator: SMTP settings are not configured — quote submissions will fail until they are set."
+msgstr "Visifib Door Configurator: SMTP settings are not configured — quote submissions will fail until they are set."
+
+msgid "Configure now"
+msgstr "Configure now"
+
+msgid "Invalid payload."
+msgstr "Invalid payload."
+
+msgid "Invalid email address."
+msgstr "Invalid email address."
+
+msgid "Sidelight Width is required when a sidelight is selected."
+msgstr "Sidelight Width is required when a sidelight is selected."
+
+msgid "Special Sidelight Width is required (enter a whole number from 16 to 30)."
+msgstr "Special Sidelight Width is required (enter a whole number from 16 to 30)."
+
+msgid "Special Sidelight Width must be between 16 and 30 inches."
+msgstr "Special Sidelight Width must be between 16 and 30 inches."
+
+msgid "SMTP is not configured. Please contact the site administrator."
+msgstr "SMTP is not configured. Please contact the site administrator."
+
+msgid "Recipient email is missing or invalid."
+msgstr "Recipient email is missing or invalid."
+
+msgid "Failed to send email. Please try again later."
+msgstr "Failed to send email. Please try again later."
+
+msgid "Quote sent."
+msgstr "Quote sent."
+
+#. translators: %s: customer name.
+msgid "New Order Received - %s"
+msgstr "New Order Received - %s"
+
+#. translators: %s: customer name.
+msgid "Your door configurator order - %s"
+msgstr "Your door configurator order - %s"
+
+msgid "Order confirmation"
+msgstr "Order confirmation"
+
+msgid "Order details"
+msgstr "Order details"
+
+msgid "Order summary"
+msgstr "Order summary"
+
+msgid "Thank you for your order"
+msgstr "Thank you for your order"
+
+msgid "You have a new order"
+msgstr "You have a new order"
+
+msgid "A new order has been received — take a look at the details below."
+msgstr "A new order has been received — take a look at the details below."
+
+msgid "We have received your door configuration. Our team will follow up with a personalized quote shortly."
+msgstr "We have received your door configuration. Our team will follow up with a personalized quote shortly."
+
+msgid "New Order Received"
+msgstr "New Order Received"
+
+msgid "Customer Data"
+msgstr "Customer Data"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Email Address"
+msgstr "Email Address"
+
+msgid "Phone Number"
+msgstr "Phone Number"
+
+msgid "Project Address"
+msgstr "Project Address"
+
+msgid "Preferred Installation Date"
+msgstr "Preferred Installation Date"
+
+msgid "Special Requirements"
+msgstr "Special Requirements"
+
+msgid "Door Design"
+msgstr "Door Design"
+
+msgid "Door System"
+msgstr "Door System"
+
+msgid "Opening Direction"
+msgstr "Opening Direction"
+
+msgid "Door Type"
+msgstr "Door Type"
+
+msgid "Transform Type"
+msgstr "Transform Type"
+
+msgid "Sidelight Type"
+msgstr "Sidelight Type"
+
+msgid "Dimensions"
+msgstr "Dimensions"
+
+msgid "Door Width"
+msgstr "Door Width"
+
+msgid "Door Height"
+msgstr "Door Height"
+
+msgid "Frame Width"
+msgstr "Frame Width"
+
+msgid "Frame Height"
+msgstr "Frame Height"
+
+msgid "Custom Frame Height"
+msgstr "Custom Frame Height"
+
+msgid "Frame Depth"
+msgstr "Frame Depth"
+
+msgid "Brickmould"
+msgstr "Brickmould"
+
+msgid "Sidelight Width"
+msgstr "Sidelight Width"
+
+msgid "Special Sidelight Width"
+msgstr "Special Sidelight Width"
+
+msgid "Number of inches"
+msgstr "Number of inches"
+
+msgid "Styles"
+msgstr "Styles"
+
+msgid "Door Style"
+msgstr "Door Style"
+
+msgid "Frame Style"
+msgstr "Frame Style"
+
+msgid "Color"
+msgstr "Color"
+
+msgid "Door Color Outside Type"
+msgstr "Door Color Outside Type"
+
+msgid "Door Color Outside"
+msgstr "Door Color Outside"
+
+msgid "Door Color Inside Type"
+msgstr "Door Color Inside Type"
+
+msgid "Door Color Inside"
+msgstr "Door Color Inside"
+
+msgid "Door Color Frame Outside Type"
+msgstr "Door Color Frame Outside Type"
+
+msgid "Door Color Frame Outside"
+msgstr "Door Color Frame Outside"
+
+msgid "Door Color Frame Inside Type"
+msgstr "Door Color Frame Inside Type"
+
+msgid "Door Color Frame Inside"
+msgstr "Door Color Frame Inside"
+
+msgid "Sill Color"
+msgstr "Sill Color"
+
+msgid "Hinge Color"
+msgstr "Hinge Color"
+
+msgid "Hardware"
+msgstr "Hardware"
+
+msgid "Lock Type"
+msgstr "Lock Type"
+
+msgid "Locking System"
+msgstr "Locking System"
